@@ -744,6 +744,41 @@ section.hx9{overflow-x:hidden}
 .sw9.on .hd{animation:none;opacity:0}
 @media (prefers-reduced-motion:reduce){.sw9 *{animation:none!important;transition:none!important}}
 
+
+/* 12/14 시안: 토스플레이스식 통사진 첫 화면 */
+#home{scroll-margin-top:84px}
+.ph1{position:relative;height:calc(100svh - 70px);min-height:560px;max-height:860px;overflow:hidden;padding:0!important;display:flex;align-items:center;justify-content:center;text-align:center}
+.ph1>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;animation:ph1z 14s ease-out both}
+@keyframes ph1z{from{transform:scale(1.08)}to{transform:scale(1)}}
+.ph1::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 46% 44% at 50% 47%,rgba(255,250,240,.93),rgba(255,250,240,.72) 55%,rgba(255,250,240,0) 100%)}
+.ph1 .in{position:relative;z-index:2;padding:0 20px;animation:ph1u 1s .25s both}
+@keyframes ph1u{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.ph1 .eye{font-size:21px}
+.ph1 h1{font-family:var(--serif);font-weight:700;font-size:clamp(36px,4.7vw,70px);line-height:1.16;letter-spacing:-.04em;margin-top:10px;color:var(--ink)}
+.ph1 h1 em{font-style:normal;color:var(--rose)}
+.ph1 .cta{display:flex;gap:12px;justify-content:center;margin-top:30px;flex-wrap:wrap}
+.ph1 .cta .btn{font-size:17px;padding:16px 30px}
+.ph1 .cta .btn-l{background:rgba(255,253,249,.9)}
+.ph1 .dn{white-space:nowrap;position:absolute;left:50%;bottom:22px;z-index:2;transform:translateX(-50%);font:600 13px var(--sans);letter-spacing:.08em;color:var(--ink);background:rgba(255,253,249,.86);padding:9px 18px;border-radius:99px;border:1px solid var(--line)}
+@media(max-width:760px){.ph1{align-items:flex-start;height:calc(100svh - 120px);min-height:520px}.ph1{background:#FFFAF0}.ph1>img{top:auto;bottom:0;height:58%;object-position:82% 30%;animation:none}.ph1::before{background:linear-gradient(180deg,#FFFAF0 0,#FFFAF0 42%,rgba(255,250,240,0) 56%)}.ph1 .in{padding-top:34px}.ph1 .cta .btn{font-size:16px;padding:14px 22px}}
+
+/* 시안2: 통사진 위에 3D 화면을 겹쳐 올림 */
+.ph1 .dn{display:none}
+@media(min-width:981px){
+.ph1{align-items:flex-start;height:calc(100svh - 70px);max-height:none}
+.ph1::before{background:radial-gradient(ellipse 40% 34% at 50% 24%,rgba(255,250,240,.95),rgba(255,250,240,.75) 55%,rgba(255,250,240,0) 100%),linear-gradient(180deg,rgba(255,250,240,0) 55%,rgba(247,243,236,.85) 92%,#F7F3EC 100%)}
+.ph1 .in{padding-top:5.2vh}
+.ph1 h1{font-size:clamp(34px,3.9vw,58px)}
+.ph1 .cta{margin-top:20px}
+.ph1 .dn{display:none}
+section.hx9{position:relative;z-index:3;margin-top:calc(-1*(100svh - 70px) + 52vh);background:linear-gradient(180deg,rgba(247,243,236,0) 0,rgba(247,243,236,0) 300px,var(--bg) 520px);overflow:visible}
+section.hx9 .w9{max-width:1320px}
+.side9{background:rgba(255,253,249,.96);border:1px solid var(--line);border-radius:20px;padding:22px 22px 24px;box-shadow:0 50px 90px -50px rgba(90,60,20,.55)}
+.side9 .h9t{font-size:clamp(30px,2.9vw,46px);line-height:1.08}
+.s9{box-shadow:0 70px 120px -50px rgba(60,40,10,.6)}
+}
+@media(max-width:980px){section.hx9{position:relative;z-index:3;margin-top:-34px;background:linear-gradient(180deg,rgba(247,243,236,0),var(--bg) 60px)}}
+@media(prefers-reduced-motion:reduce){.ph1>img,.ph1 .in{animation:none}}
 </style>
 <link rel="icon" type="image/svg+xml" href="logo_icon.svg">
 </head>
@@ -753,6 +788,13 @@ section.hx9{overflow-x:hidden}
   <nav class="nav"><a href="#home">완성 보기</a><a href="#price">가격</a><a href="#how">진행 방식</a><a href="#case">제작 사례</a><a href="#faq">자주 묻는 질문</a><a href="editor.html">명함·브로슈어 만들기</a></nav>
   <a class="btn btn-r" href="#ask">무료 상담</a>
 </div></header>
+
+<section class="ph1" id="first"><img src="img/hero_shop.jpg" alt="밝은 베이커리 카페에서 휴대폰으로 가게 홈페이지를 보는 사장님">
+  <div class="in"><div class="eye">Website Showroom</div>
+  <h1>사장님 가게,<br><em>7일</em>이면<br>홈페이지가 됩니다</h1>
+  <div class="cta"><a class="btn btn-r" href="#home">내 업종 완성 보기</a><a class="btn btn-l" href="#ask">무료 상담</a></div></div>
+  <a class="dn" href="#home">직접 만들어 보기 ↓</a>
+</section>
 
 <section class="hx9" id="home"><div class="w9">
   <div class="h9">
