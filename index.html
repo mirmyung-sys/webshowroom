@@ -779,6 +779,13 @@ section.hx9 .w9{max-width:1320px}
 }
 @media(max-width:980px){section.hx9{position:relative;z-index:3;margin-top:-34px;background:linear-gradient(180deg,rgba(247,243,236,0),var(--bg) 60px)}}
 @media(prefers-reduced-motion:reduce){.ph1>img,.ph1 .in{animation:none}}
+.m3d{display:grid;grid-template-columns:1.35fr 1fr;gap:40px;align-items:center}
+.m3f{position:relative;aspect-ratio:16/10;border-radius:18px;overflow:hidden;box-shadow:0 30px 70px rgba(60,40,20,.18);background:#EAD6BE}
+.m3f iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.m3l{margin:0 0 22px 18px;line-height:1.9;font-size:15px}
+.m3b{display:flex;gap:10px;flex-wrap:wrap}
+.m3n{display:block;margin-top:14px;font-size:12px;opacity:.6}
+@media(max-width:760px){.m3d{grid-template-columns:1fr;gap:22px}.m3f{aspect-ratio:390/700;max-width:390px;width:100%;margin:0 auto}}
 </style>
 <link rel="icon" type="image/svg+xml" href="logo_icon.svg">
 </head>
@@ -811,6 +818,17 @@ section.hx9 .w9{max-width:1320px}
       <div class="bar9"><div class="bt"><span id="barTxt">완성까지</span><b id="barSec">7초</b></div><div class="track"><i id="barFill"></i></div></div>
       <div class="cta9"><a class="btn btn-r" href="#ask" id="ctaAsk">이 홈페이지로 상담</a><button class="btn btn-l" type="button" id="ctaTry">실제 데모 써 보기</button></div>
     </aside>
+  </div>
+</div></section>
+
+<section id="menu3d" style="padding-top:30px"><div class="w">
+  <div class="m3d rv">
+    <div class="m3f"><iframe src="m/cafe3d.html" title="3D 움직이는 카페 메뉴 견본" loading="lazy"></iframe></div>
+    <div class="m3c"><div class="eye">NEW · 3D Menu</div><h2 class="h2">메뉴를 누르면<br>음료가 3D로 터집니다</h2>
+      <p class="lead" style="margin:12px 0 18px">메뉴 사진 1장으로 만드는 움직이는 메뉴판. 옆 화면에서 메뉴를 직접 눌러 보세요.</p>
+      <ul class="m3l"><li>배경 색이 음료 색으로 번지는 전환</li><li>컵이 3D로 돌아 들어오고 재료가 터지는 영상</li><li>PC·휴대폰 화면 모두 대응</li></ul>
+      <div class="m3b"><a class="btn btn-r" href="m/cafe3d.html" target="_blank" rel="noopener">크게 보기</a><a class="btn btn-l" href="#ask" id="m3ask">이 메뉴판으로 상담</a></div>
+      <small class="m3n">※ 「MONO BREW」는 웹쇼룸이 만든 가상 견본 카페입니다.</small></div>
   </div>
 </div></section>
 
@@ -911,7 +929,8 @@ const M=[
  {k:'academy',cat:'운동·교육',n:'학원·교육',s:'산본글로벌어학원',u:'sanbonglobal.com',img:'img/sga_pc.jpg',mimg:'img/sga_m.jpg',live:1,href:'https://sanbonglobal.com'},
  {k:'photo',cat:'서비스',n:'사진관·스튜디오',s:'스튜디오 루멘',u:'studiolumen.kr',src:'m/photo.html'},
  {k:'shop',cat:'쇼핑',n:'소품샵·쇼핑몰',s:'소소 소품샵',u:'soso-shop.kr',src:'m/shop.html'},
- {k:'factory',cat:'기업·제조',n:'제조·부품',s:'B2B 부품몰',u:'parts-mall.kr',src:'m/factory.html'}
+ {k:'factory',cat:'기업·제조',n:'제조·부품',s:'B2B 부품몰',u:'parts-mall.kr',src:'m/factory.html'},
+ {k:'cafe3d',cat:'음식점·카페',n:'카페 3D 메뉴',s:'MONO BREW',u:'monobrew.kr',src:'m/cafe3d.html'}
 ];
 const won=n=>n.toLocaleString('ko-KR')+'원';
 /* scaled live preview */
@@ -961,6 +980,7 @@ function draw(){
 }
 
 window.openModel=open;
+{const b=document.getElementById('m3ask');if(b)b.addEventListener('click',()=>{setTimeout(()=>{const am=document.getElementById('askModel');if(am)am.value='카페 3D 메뉴';const t=document.querySelector('#askForm textarea');if(t&&!t.value)t.value='3D로 움직이는 메뉴판 견본 보고 상담 원합니다'},0)})}
 /* form */
 const ac=document.getElementById('askCat'),am=document.getElementById('askModel');
 ac.innerHTML=[...new Set(M.map(m=>m.cat)),'기타'].map(c=>`<option>${c}</option>`).join('');
