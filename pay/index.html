@@ -1,0 +1,22 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>월 관리비 자동결제 카드 등록 | 웹쇼룸</title>
+<script src="https://js.tosspayments.com/v2/standard"></script>
+<style>body{margin:0;font-family:Pretendard,'맑은 고딕',sans-serif;background:#FBF6EC;color:#2B2620}.w{max-width:440px;margin:0 auto;padding:40px 22px}
+h1{font-size:22px;margin:6px 0 4px}.g{color:#A87B2E;font-size:12px;letter-spacing:.15em;font-weight:700}.c{background:#fff;border:1px solid #E8DCC4;border-radius:16px;padding:20px;margin:18px 0}
+.r{display:flex;justify-content:space-between;padding:6px 0;font-size:15px}.b{display:block;width:100%;border:0;border-radius:12px;background:#A87B2E;color:#fff;font-size:17px;font-weight:700;padding:16px;cursor:pointer}
+.b[disabled]{background:#cbbfa8}.n{font-size:13px;color:#7A6A55;line-height:1.7}</style></head><body><div class="w">
+<div class="g">WEBSHOWROOM</div><h1>월 관리비 자동결제 카드 등록</h1>
+<div class="c"><div class="r"><span>상호</span><b id="nm">-</b></div><div class="r"><span>결제사</span><span>토스페이먼츠</span></div></div>
+<button class="b" id="go">카드 등록하기</button>
+<p class="n" id="msg">카드를 한 번 등록하시면 매월 정한 날 자동으로 결제됩니다. 카드번호는 결제사에만 저장되고 웹쇼룸은 보지 않습니다. 해지는 계약서 제10조에 따라 언제든 가능합니다.</p>
+<p class="n">문의 theju0911@gmail.com · 웹쇼룸(운영 더주) 사업자등록번호 193-12-02977</p></div>
+<script>
+const CLIENT_KEY=''; // 토스페이먼츠 심사 통과 후 받은 「클라이언트 키」(공개용)만 여기에. 비밀키는 절대 넣지 않음
+const q=new URLSearchParams(location.search),k=q.get('k'),n=q.get('n')||'',e=q.get('e')||'',srv=q.get('s')||'';
+document.getElementById('nm').textContent=n||'-';
+const btn=document.getElementById('go'),msg=document.getElementById('msg');
+if(!CLIENT_KEY||!k||!srv){btn.disabled=true;btn.textContent=!k?'링크가 올바르지 않습니다':'카드 등록 준비 중입니다';}
+btn.onclick=async()=>{try{const tp=TossPayments(CLIENT_KEY);const p=tp.payment({customerKey:k});
+await p.requestBillingAuth({method:'CARD',successUrl:srv,failUrl:location.origin+'/pay/fail.html',customerEmail:e||undefined,customerName:n||undefined});}
+catch(err){msg.textContent='카드 등록이 완료되지 않았습니다: '+(err.message||err);}};
+</script></body></html>
