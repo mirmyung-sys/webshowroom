@@ -293,6 +293,7 @@ section{padding:110px 0}
 .opts .two{display:grid;grid-template-columns:1fr 1fr;column-gap:26px}
 @media(max-width:560px){.opts .two{grid-template-columns:1fr}}
 .opts .mg{margin-top:16px;background:#FDEDEA;border-radius:14px;padding:14px 16px;display:flex;justify-content:space-between;font-weight:700}
+.opts .mg{gap:12px}.opts .mg span:last-child{white-space:nowrap}.opts .mg+.mg{margin-top:8px}.opts .mgn{font-size:13px;color:var(--mute);margin-top:10px;line-height:1.6}
 
 /* steps */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink)}
@@ -861,7 +862,10 @@ section.hx9 .w9{max-width:1320px}
         <div class="row"><span>외국어 (1개 언어)</span><b>100,000원</b></div><div class="row"><span>AI 상담봇</span><b>300,000원</b></div>
         <div class="row"><span>움직이는 첫 화면</span><b>300,000원</b></div><div class="row"><span>빠른 제작</span><b>+30%</b></div>
       </div>
-      <div class="mg"><span>월 관리 — 호스팅 · 보안 · 월 2회 수정</span><span>39,000원</span></div>
+      <div class="mg"><span>월 관리 라이트 — 서버·보안 주소·도메인 연결 유지</span><span>9,900원</span></div>
+      <div class="mg"><span>월 관리 베이직 — 라이트 + 월 1회 수정·점검 리포트</span><span>19,900원</span></div>
+      <div class="mg"><span>월 관리 프로 — 월 2회 수정·소식 교체·방문 리포트</span><span>39,900원</span></div>
+      <p class="mgn">월 관리는 오픈한 달부터 · 1년 약정 10%, 2년 약정 15% 할인 · 중도 해지 시 받은 할인 금액만 돌려주시면 됩니다</p>
     </div>
   </div>
 </div></section>
@@ -886,7 +890,7 @@ section.hx9 .w9{max-width:1320px}
   <div class="sh rv"><div><div class="eye">FAQ</div><h2 class="h2">자주 묻는 질문</h2></div></div>
   <div class="faq rv">
     <details><summary>도메인(주소)은 따로 사야 하나요?</summary><p>원하시는 주소를 알려 주시면 등록 방법을 안내해 드립니다. 도메인 비용은 등록처에 직접 내시고, 연결은 기본 구성에 포함입니다.</p></details>
-    <details><summary>오픈한 뒤에 글이나 사진을 바꿀 수 있나요?</summary><p>월 관리(39,000원)에 월 2회 수정이 들어 있습니다. 메뉴·가격·사진 교체처럼 자주 바뀌는 것은 이걸로 충분합니다.</p></details>
+    <details><summary>오픈한 뒤에 글이나 사진을 바꿀 수 있나요?</summary><p>월 관리는 9,900원부터 세 가지이고, 베이직은 월 1회·프로는 월 2회 수정이 들어 있습니다. 메뉴·가격·사진 교체처럼 자주 바뀌는 것은 이걸로 충분합니다.</p></details>
     <details><summary>전시된 모델과 똑같이 나오나요?</summary><p>구조와 디자인은 고르신 모델 그대로이고, 상호·사진·글·색 한 가지는 가게에 맞게 바꿔 드립니다.</p></details>
     <details><summary>7일은 언제부터 세나요?</summary><p>결제와 함께 사진·메뉴·연락처 자료를 받은 날부터입니다. 빠른 제작(+30%)을 고르시면 더 앞당깁니다.</p></details>
     <details><summary>네이버에서 검색되나요?</summary><p>네이버 서치어드바이저와 구글 서치콘솔 등록까지 기본으로 해 드립니다. 노출 순위는 보장하지 않습니다.</p></details>
@@ -969,7 +973,7 @@ function draw(){
    <h5>하나씩</h5>${OPT.map((p,j)=>`<label class="ck ${sel.has(p)?'on':''}"><input type="checkbox" data-k="o${j}" ${sel.has(p)?'checked':''}><span>${p[0]}</span><em>${won(p[1])}</em></label>`).join('')}
    <label class="ck ${rush?'on':''}"><input type="checkbox" data-k="rush" ${rush?'checked':''}><span>빠른 제작</span><em>+30%</em></label>
   </div>
-  <div class="sum"><div class="r"><span>세팅비 (부가세 포함)</span><span>월 관리 39,000원</span></div><div class="t" id="tot">${won(total())}</div>
+  <div class="sum"><div class="r"><span>세팅비 (부가세 포함)</span><span>월 관리 9,900원부터</span></div><div class="t" id="tot">${won(total())}</div>
    <a class="btn btn-r" id="go" href="#ask">이 구성으로 상담 신청</a></div></div>`;
  box.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{mv=b.dataset.v;draw()});
  box.querySelectorAll('input[data-k]').forEach(c=>c.onchange=()=>{
