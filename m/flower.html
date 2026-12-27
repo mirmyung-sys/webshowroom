@@ -1,0 +1,37 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>봄날 꽃집</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--bg:#FFF1F0;--ink:#3A2226;--acc:#E2577A;--acc2:#7FA66A;--card:#FFFFFF}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:Pretendard,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:18px 6vw;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px)}
+.brand{font-weight:900;font-size:22px;letter-spacing:-.5px}.brand em{font-style:normal;color:var(--acc)}
+.nav ul{display:flex;gap:26px;list-style:none;font-weight:600;font-size:15px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--acc);color:#fff;padding:14px 24px;border-radius:999px;font-weight:800;font-size:16px;box-shadow:0 10px 30px color-mix(in srgb,var(--acc) 35%,transparent)}
+section{padding:90px 6vw}
+h1{font-size:clamp(44px,7vw,92px);line-height:1.04;letter-spacing:-2px;font-weight:900}
+h2{font-size:clamp(30px,4vw,50px);letter-spacing:-1px;font-weight:900;margin-bottom:28px}
+.eye{font-weight:800;letter-spacing:4px;font-size:13px;color:var(--acc);margin-bottom:18px;text-transform:uppercase}
+.rv{opacity:0;transform:translateY(40px);transition:1s cubic-bezier(.2,.7,.2,1)}.rv.on{opacity:1;transform:none}
+.hero{min-height:88vh;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:40px}
+.lead{font-size:20px;margin:24px 0 32px;line-height:1.7;opacity:.8}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.c{background:var(--card);border-radius:28px;padding:32px}.c b{font-size:23px;display:block;margin-bottom:8px}.c p{opacity:.72;line-height:1.6}
+.cta{text-align:center}.cta p{margin:-12px 0 28px;opacity:.75;font-size:18px}
+.call{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9;display:none}
+.foot{padding:40px 6vw 90px;font-size:13px;opacity:.7}
+@media(max-width:760px){.nav ul{display:none}section{padding:64px 6vw}.hero,.g3{grid-template-columns:1fr}.call{display:inline-flex}}
+.bloom{aspect-ratio:1;position:relative}.bloom span{position:absolute;left:50%;top:50%;width:34%;height:52%;margin:-52% 0 0 -17%;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:linear-gradient(#FFB3C4,#E2577A);transform-origin:50% 100%;animation:op 6s ease-in-out infinite}
+.bloom span:nth-child(1){transform:rotate(0)}.bloom span:nth-child(2){transform:rotate(72deg)}.bloom span:nth-child(3){transform:rotate(144deg)}.bloom span:nth-child(4){transform:rotate(216deg)}.bloom span:nth-child(5){transform:rotate(288deg)}
+.bloom b{position:absolute;left:50%;top:50%;width:18%;height:18%;margin:-9%;border-radius:50%;background:#FFD45C;z-index:2;box-shadow:0 0 0 10px #FFE7A3}
+@keyframes op{50%{scale:1.08}}
+.price{display:flex;justify-content:space-between;margin-top:14px;font-weight:900;font-size:20px;color:var(--acc)}
+</style></head><body>
+<nav class="nav"><a class="brand" href="#">봄날<em>꽃집</em></a><ul><li><a href="#menu">꽃다발</a></li><li><a href="#order">주문 방법</a></li><li><a href="#visit">오시는 길</a></li></ul><a class="btn" href="#order">당일 주문</a></nav>
+<section class="hero"><div class="rv"><div class="eye">Flower Shop</div><h1>오늘 주문,<br>오늘 받는<br>꽃다발.</h1><p class="lead">오후 3시 전 주문 시 당일 픽업 · 졸업·입학·기념일</p><a class="btn" href="#menu">꽃다발 보기 →</a></div><div class="rv" style="padding:8%"><div class="bloom"><span></span><span></span><span></span><span></span><span></span><b></b></div></div></section>
+<section id="menu"><div class="eye">Bouquet</div><h2 class="rv">이번 주 꽃다발</h2><div class="g3"><div class="c rv"><b>졸업 꽃다발</b><p>사진 · 크기 · 색 선택</p><div class="price"><span>S / M / L</span><span>가격 표기</span></div></div><div class="c rv"><b>기념일 꽃바구니</b><p>메시지 카드 무료</p><div class="price"><span>M / L</span><span>가격 표기</span></div></div><div class="c rv"><b>개업 화분</b><p>리본 문구 미리 접수</p><div class="price"><span>배송 지역</span><span>가격 표기</span></div></div></div></section>
+<section id="order"><div class="eye">How to order</div><h2 class="rv">주문은 세 단계</h2><div class="g3"><div class="c rv"><b>① 고르기</b><p>꽃다발 사진에서 고르기</p></div><div class="c rv"><b>② 전화·문자</b><p>받는 날짜·시간 알려 주기</p></div><div class="c rv"><b>③ 픽업·배송</b><p>매장 픽업 또는 근처 배송</p></div></div></section>
+<section id="visit" class="cta rv"><h2>매장 앞 5분 주차 가능</h2><p>지도·영업시간·휴무일 안내 자리</p><a class="btn" href="#">길찾기 →</a></section>
+<a class="btn call" href="tel:0000">📞 전화 문의</a>
+<footer class="foot">봄날 꽃집 · 이 화면은 웹쇼룸 전시용 시안입니다 (가상의 상호)</footer>
+<script>const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.12});document.querySelectorAll('.rv').forEach(e=>io.observe(e));</script></body></html>

@@ -1,0 +1,39 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>한빛 공부방</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--bg:#FFF8E6;--ink:#2A2416;--acc:#E0782A;--acc2:#5E9E4B;--card:#FFFFFF}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:Pretendard,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:18px 6vw;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px)}
+.brand{font-weight:900;font-size:22px;letter-spacing:-.5px}.brand em{font-style:normal;color:var(--acc)}
+.nav ul{display:flex;gap:26px;list-style:none;font-weight:600;font-size:15px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--acc);color:#fff;padding:14px 24px;border-radius:999px;font-weight:800;font-size:16px;box-shadow:0 10px 30px color-mix(in srgb,var(--acc) 35%,transparent)}
+section{padding:90px 6vw}
+h1{font-size:clamp(44px,7vw,92px);line-height:1.04;letter-spacing:-2px;font-weight:900}
+h2{font-size:clamp(30px,4vw,50px);letter-spacing:-1px;font-weight:900;margin-bottom:28px}
+.eye{font-weight:800;letter-spacing:4px;font-size:13px;color:var(--acc);margin-bottom:18px;text-transform:uppercase}
+.rv{opacity:0;transform:translateY(40px);transition:1s cubic-bezier(.2,.7,.2,1)}.rv.on{opacity:1;transform:none}
+.hero{min-height:88vh;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:40px}
+.lead{font-size:20px;margin:24px 0 32px;line-height:1.7;opacity:.8}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.c{background:var(--card);border-radius:28px;padding:32px}.c b{font-size:23px;display:block;margin-bottom:8px}.c p{opacity:.72;line-height:1.6}
+.cta{text-align:center}.cta p{margin:-12px 0 28px;opacity:.75;font-size:18px}
+.call{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9;display:none}
+.foot{padding:40px 6vw 90px;font-size:13px;opacity:.7}
+@media(max-width:760px){.nav ul{display:none}section{padding:64px 6vw}.hero,.g3{grid-template-columns:1fr}.call{display:inline-flex}}
+.board{aspect-ratio:4/3;border-radius:28px;background:#3E7A4F;border:14px solid #C99A62;box-shadow:0 40px 90px rgba(90,60,20,.25);position:relative;overflow:hidden;color:#F3F7EE;padding:9%;font-weight:800}
+.board i{display:block;font-style:normal;font-size:clamp(18px,2.6vw,30px);opacity:0;animation:w 9s infinite}.board i:nth-child(2){animation-delay:1.2s}.board i:nth-child(3){animation-delay:2.4s}
+@keyframes w{8%,80%{opacity:1}90%,100%{opacity:0}}
+.chalk{position:absolute;right:8%;bottom:10%;width:22%;height:6%;background:#fff;border-radius:6px;animation:ch 3s ease-in-out infinite}@keyframes ch{50%{transform:translateX(-30%) rotate(-8deg)}}
+.tt{width:100%;border-collapse:separate;border-spacing:8px}.tt td,.tt th{background:#fff;border-radius:14px;padding:14px;text-align:center}.tt th{background:var(--acc2);color:#fff}
+.t{display:flex;gap:18px;align-items:center}.t .f{width:84px;height:84px;border-radius:50%;flex:none;background:linear-gradient(135deg,#F4C98B,#E0782A)}
+</style></head><body>
+<nav class="nav"><a class="brand" href="#">한빛<em>공부방</em></a><ul><li><a href="#class">반 안내</a></li><li><a href="#time">시간표</a></li><li><a href="#teacher">선생님</a></li></ul><a class="btn" href="#cta">상담 예약</a></nav>
+<section class="hero"><div class="rv"><div class="eye">Study Room</div><h1>3월,<br>새 학기<br>미리 시작.</h1><p class="lead">초등 3학년~중등 3학년 · 한 반 6명 · 매일 숙제 확인</p><a class="btn" href="#cta">무료 상담 예약 →</a></div><div class="rv"><div class="board"><i>✔ 오늘 숙제 확인</i><i>✔ 틀린 문제 다시</i><i>✔ 부모님께 문자</i><span class="chalk"></span></div></div></section>
+<section id="class"><div class="eye">Class</div><h2 class="rv">학년별 반 구성</h2><div class="g3"><div class="c rv"><b>초등 국·수</b><p>3~6학년 · 정원 6명</p></div><div class="c rv"><b>중등 수학</b><p>학교 진도 + 내신 대비</p></div><div class="c rv"><b>중등 영어</b><p>문법·독해·단어 시험</p></div></div></section>
+<section id="time"><div class="eye">Timetable</div><h2 class="rv">새 학기 시간표</h2><table class="tt rv"><tr><th></th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th></tr><tr><th>15:00</th><td>초등</td><td>초등</td><td>초등</td><td>초등</td><td>초등</td></tr><tr><th>18:00</th><td>중등 수학</td><td>중등 영어</td><td>중등 수학</td><td>중등 영어</td><td>보충</td></tr></table></section>
+<section id="teacher"><div class="eye">Teacher</div><h2 class="rv">가르치는 선생님</h2><div class="g3"><div class="c rv t"><span class="f"></span><div><b>원장 · 수학</b><p>사진과 한 줄 소개</p></div></div><div class="c rv t"><span class="f"></span><div><b>국어</b><p>사진과 한 줄 소개</p></div></div><div class="c rv t"><span class="f"></span><div><b>영어</b><p>사진과 한 줄 소개</p></div></div></div></section>
+<section id="cta" class="cta rv"><h2>방문 상담은 평일 저녁 8시까지</h2><p>통학 거리·학년만 알려 주세요</p><a class="btn" href="#">상담 예약 →</a></section>
+<a class="btn call" href="tel:0000">📞 전화 문의</a>
+<footer class="foot">한빛 공부방 · 이 화면은 웹쇼룸 전시용 시안입니다 (가상의 상호)</footer>
+<script>const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.12});document.querySelectorAll('.rv').forEach(e=>io.observe(e));</script></body></html>
