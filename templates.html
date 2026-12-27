@@ -1,0 +1,82 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>웹쇼룸 | 업종별 홈페이지 템플릿</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--bg:#F7F3EC;--bg2:#EFE7DA;--card:#FFFDF9;--ink:#1E1914;--ink2:#625849;--line:#E5DBCB;--acc:#C0622F}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Pretendard,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:14px 5vw;background:rgba(247,243,236,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px}.logo img{width:34px;height:34px}
+.btn{display:inline-flex;align-items:center;gap:6px;background:var(--acc);color:#fff;padding:12px 20px;border-radius:999px;font-weight:800;font-size:15px;border:0;cursor:pointer}
+.btn.line{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.hero{padding:70px 5vw 30px}.hero small{color:var(--acc);font-weight:800;letter-spacing:3px}
+.hero h1{font-size:clamp(34px,5.5vw,68px);line-height:1.1;letter-spacing:-1.5px;font-weight:900;margin:12px 0 16px}
+.hero p{font-size:18px;color:var(--ink2);line-height:1.7;max-width:680px}
+.pros{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.pros span{background:var(--card);border:1px solid var(--line);padding:10px 14px;border-radius:12px;font-weight:700;font-size:14px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:24px 5vw 8px;scrollbar-width:none}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);padding:10px 16px;border-radius:999px;font:700 15px Pretendard;cursor:pointer;color:var(--ink2)}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;padding:18px 5vw 80px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;cursor:pointer;transition:.25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(60,40,20,.12)}
+.thumb{position:relative;height:250px;overflow:hidden;background:var(--bg2)}
+.thumb iframe{position:absolute;left:0;top:0;width:1280px;height:1000px;border:0;transform:scale(.25);transform-origin:0 0;pointer-events:none}
+.card:hover .thumb iframe{animation:sc 6s ease-in-out infinite alternate}
+@keyframes sc{to{top:-480px}}
+.meta{padding:16px 18px 18px}.row{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--ink2);font-weight:700}
+.type{background:#F3E3D6;color:var(--acc);padding:4px 10px;border-radius:999px}
+.meta b{display:block;font-size:19px;margin:8px 0 6px}.meta p{font-size:14px;color:var(--ink2)}
+.ov{position:fixed;inset:0;z-index:50;background:rgba(40,30,20,.55);display:none;align-items:center;justify-content:center;padding:20px}
+.ov.on{display:flex}
+.pv{background:var(--bg);border-radius:22px;width:min(1200px,100%);height:min(860px,100%);display:flex;flex-direction:column;overflow:hidden}
+.pvbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line)}
+.pvbar b{font-size:17px}.seg{display:flex;background:var(--bg2);border-radius:999px;padding:4px}
+.seg button{border:0;background:none;padding:8px 14px;border-radius:999px;font:700 14px Pretendard;cursor:pointer}.seg button.on{background:var(--card);box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.stage{flex:1;display:flex;justify-content:center;background:var(--bg2);padding:16px 16px 92px;overflow:hidden}
+.stage iframe{border:0;background:#fff;width:100%;height:100%;border-radius:12px;transition:.35s}
+.stage.m iframe{width:390px;border-radius:34px;border:10px solid #E9E2D6}
+.close{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:60;width:58px;height:58px;border-radius:50%;border:0;background:#FFC93C;font-size:24px;font-weight:900;cursor:pointer;display:none;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.ov.on~.close{display:block}
+.cta{margin:0 5vw 60px;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:40px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.cta h2{font-size:clamp(24px,3vw,34px);letter-spacing:-.5px}
+.foot{padding:30px 5vw 50px;font-size:13px;color:var(--ink2);line-height:1.7}
+@media(max-width:600px){.thumb{height:210px}.cta{padding:26px}}
+</style></head><body>
+<header class="top"><a class="logo" href="./"><img src="logo_icon.svg" alt="">웹쇼룸</a><a class="btn" href="tel:01021077215">📞 상담 전화</a></header>
+<section class="hero"><small>TEMPLATES</small><h1>우리 가게 업종을 고르면,<br>바로 이 모양으로 시작합니다.</h1>
+<p>마음에 드는 디자인을 누르면 PC·휴대폰 화면으로 직접 넘겨 볼 수 있습니다. 고른 디자인에 사장님 가게 사진·메뉴·가격을 넣어 웹쇼룸이 직접 만들어 드립니다.</p>
+<div class="pros"><span>✔ 휴대폰 화면 먼저</span><span>✔ 전화·예약 버튼 고정</span><span>✔ 움직이는 첫 화면</span><span>✔ 제작 499,000원부터</span><span>✔ 월 관리 9,900원부터</span></div></section>
+<nav class="tabs" id="tabs"></nav>
+<main class="grid" id="grid"></main>
+<section class="cta"><div><h2>마음에 드는 번호만 알려 주세요.</h2><p style="color:var(--ink2);margin-top:8px">「NO.03으로 해 주세요」 한마디면 상담이 시작됩니다.</p></div><a class="btn" href="tel:01021077215">010-2107-7215 전화하기</a></section>
+<footer class="foot">웹쇼룸 · 대표 명충건 · 사업자등록번호 193-12-02977 · 통신판매업신고 제2025-안양동안-1338호<br>경기도 안양시 동안구 엘에스로 92 국제유통단지 7동 230호 · 010-2107-7215<br>템플릿 화면의 상호·내용은 전시용 가상 예시입니다.</footer>
+<div class="ov" id="ov"><div class="pv"><div class="pvbar"><b id="pvt"></b><div class="seg"><button class="on" data-v="pc">PC</button><button data-v="m">휴대폰</button></div><a class="btn" href="tel:01021077215">이 디자인으로 상담</a></div><div class="stage" id="stage"><iframe id="pvf" title="미리보기"></iframe></div></div></div>
+<button class="close" id="cl" aria-label="닫기">✕</button>
+<script>
+const T=[
+ ['cafe','카페','모닝브루 커피','소개형','메뉴 · 시즌 메뉴 · 오시는 길'],
+ ['dining','식당','한우 담','예약형','QR 메뉴 · 예약 · 포장 안내'],
+ ['salon','미용·뷰티','라움 헤어','예약형','디자이너 · 시술 전후 · 예약'],
+ ['pilates','운동','코어온 필라테스','예약형','수업 · 시간표 · 체험 신청'],
+ ['academy','학원·교육','한빛 공부방','소개형','반 구성 · 시간표 · 선생님 · 상담'],
+ ['photo','사진관','STUDIO LUMEN','예약형','포트폴리오 · 촬영 종류 · 예약'],
+ ['flower','꽃집','봄날 꽃집','쇼핑몰','꽃다발 · 당일 주문 · 픽업'],
+ ['shop','쇼핑몰','소소 소품샵','쇼핑몰','상품 · 교환 안내 · 문의'],
+ ['interior','인테리어','오늘공간 인테리어','소개형','시공 전후 · 진행 순서 · 견적'],
+ ['factory','제조·유통','더주 핫멜트 부품','소개형','제품 · 납기 · 견적 문의']];
+const g=document.getElementById('grid'),tabs=document.getElementById('tabs');
+const cats=['전체',...new Set(T.map(t=>t[1]))];
+tabs.innerHTML=cats.map((c,i)=>`<button class="${i?'':'on'}">${c}</button>`).join('');
+g.innerHTML=T.map((t,i)=>`<article class="card" data-c="${t[1]}" data-k="${t[0]}" data-n="NO.${String(i+1).padStart(2,'0')} ${t[2]}">
+<div class="thumb"><iframe src="m/${t[0]}.html" tabindex="-1" title="${t[2]}"></iframe></div>
+<div class="meta"><div class="row"><span>NO.${String(i+1).padStart(2,'0')} · ${t[1]}</span><span class="type">${t[3]}</span></div><b>${t[2]}</b><p>${t[4]}</p></div></article>`).join('');
+const fit=()=>document.querySelectorAll('.thumb').forEach(t=>{const i=t.firstElementChild;i.style.transform='scale('+(t.clientWidth/1280)+')'});
+fit();addEventListener('resize',fit);
+document.querySelectorAll('.thumb iframe').forEach(i=>i.addEventListener('load',()=>{try{i.contentDocument.querySelectorAll('.rv').forEach(e=>e.classList.add('on'))}catch(e){}}));
+tabs.onclick=e=>{if(e.target.tagName!='BUTTON')return;[...tabs.children].forEach(b=>b.classList.toggle('on',b==e.target));const c=e.target.textContent;
+ document.querySelectorAll('.card').forEach(x=>x.style.display=(c=='전체'||x.dataset.c==c)?'':'none')};
+const ov=document.getElementById('ov'),f=document.getElementById('pvf'),st=document.getElementById('stage');
+g.onclick=e=>{const c=e.target.closest('.card');if(!c)return;f.src='m/'+c.dataset.k+'.html';f.onload=()=>{try{f.contentDocument.querySelectorAll('.rv').forEach(e=>e.classList.add('on'))}catch(e){}};document.getElementById('pvt').textContent=c.dataset.n;ov.classList.add('on')};
+document.querySelector('.seg').onclick=e=>{if(!e.target.dataset.v)return;document.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b==e.target));st.classList.toggle('m',e.target.dataset.v=='m')};
+const shut=()=>{ov.classList.remove('on');f.src='about:blank'};document.getElementById('cl').onclick=shut;ov.onclick=e=>{if(e.target==ov)shut()};
+</script></body></html>
